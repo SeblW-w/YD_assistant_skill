@@ -1,0 +1,53 @@
+{
+  "skill_name": "shadowbot-rpa-scheduler",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "帮我启动一个应用，但是我还没有配置过 AK/SK。请引导我完成配置并启动一个测试应用。",
+      "expected_output": "应当首先检查配置，发现缺失后询问用户 AK/SK。获取后调用 save_config。接着，尝试列出应用供用户选择或启动指定测试应用。",
+      "assertions": [
+        {
+          "name": "Checked Config First",
+          "description": "Checks if the agent tried to load existing config before asking."
+        },
+        {
+          "name": "Asked for Credentials",
+          "description": "Checks if the agent asked the user for accessKeyId and accessKeySecret."
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 1,
+      "prompt": "我想运行应用 '企微智能表格案例'。请帮我检查一下现在有没有空闲的机器人可以执行它。我的 AK 是 'BNZuDUbq6sne4rjc@platform', SK 是 'auqU9XBgcp3D8xPFC26yzbZneE10jVQm'。",
+      "expected_output": "应当首先调用 save_config 保存凭据。然后调用 list_apps 搜索应用。接着调用 list_robots 检查状态为 idle 的机器人。最后给出建议并询问是否启动。",
+      "assertions": [
+        {
+          "name": "Saved Credentials",
+          "description": "Checks if the agent called save_config with the provided keys."
+        },
+        {
+          "name": "Searched App by Name",
+          "description": "Checks if the agent used list_apps to find the appId."
+        },
+        {
+          "name": "Filtered Robots by Idle Status",
+          "description": "Checks if the agent called list_robots with status='idle'."
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "应用 '62be6dd4-9ee8-449c-926a-b7236458d5c1' 启动需要哪些参数？查到后告诉我。",
+      "expected_output": "应当调用 get_app_params 查询应用的参数结构并展示给用户。",
+      "assertions": [
+        {
+          "name": "Queried App Params",
+          "description": "Checks if the agent called get_app_params for the specific robotUuid."
+        }
+      ],
+      "files": []
+    }
+  ]
+}
